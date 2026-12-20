@@ -21,6 +21,10 @@ d'artisan ou d'entreprise, aucune adresse, aucune photo.
 - `AGENTS.md` : les consignes lues par l'assistant au début de chaque séance
   (droits d'accès, confidentialité, format des fiches, règles du budget, méthode).
 - `CLAUDE.md` : renvoie vers `AGENTS.md` pour les utilisateurs de Claude Code.
+- `comptes-rendus/` : comptes rendus de réunion, en version épurée (créé avec le premier
+  compte rendu). Les assistants les relisent pour préparer les réunions suivantes.
+- `procedures/` : les procédures des tâches courantes (traiter un corps de métier,
+  vérifier une fiche, mettre à jour le budget, intégrer un compte rendu, envoyer sur GitHub…).
 - `README.md` : ce fichier.
 
 ## Démarrer une séance
@@ -44,3 +48,32 @@ d'artisan ou d'entreprise, aucune adresse, aucune photo.
   affichage de ce qui sera envoyé.
 
 Le détail est dans `AGENTS.md`.
+
+## Lancer l'assistant (OpenCode, version web)
+
+```
+cd ~/Projects/chantier-landaul && opencode serve --port 4096
+```
+
+Ouvrir ensuite l'adresse affichée dans le navigateur. Le nom d'utilisateur est
+`opencode` ; le mot de passe est affiché à chaque démarrage. Choisir un modèle
+léger dans le sélecteur de modèle (il suffit pour lire les documents).
+
+Si le port 4096 est déjà utilisé, arrêter l'ancien serveur puis relancer :
+
+```
+lsof -ti tcp:4096 | while read p; do ps -p "$p" -o command= | grep -q opencode && kill "$p"; done; sleep 2; cd ~/Projects/chantier-landaul && opencode serve --port 4096
+```
+
+## Phrases types
+
+- « Traite le dossier Plomberie. »
+- « Vérifie la fiche Plomberie. »
+- « Mets à jour le budget avec la fiche Plomberie. »
+- « Intègre ce compte rendu : … »
+- « Prépare la prochaine réunion. »
+- « J'ai ajouté la facture acquittée de l'électricien dans Travaux/Electricité. »
+- « Envoie sur GitHub. »
+
+En cas d'interruption (limite d'usage), relancer plus tard avec : « Reprends où
+tu t'es arrêté. » L'assistant relit la fiche déjà écrite.
